@@ -2,6 +2,352 @@
   "_help": "ゲーム一覧の初期値。管理画面で変更した内容（公開/準備中/非表示・開発状況・説明など）はサーバー側が優先されます。vis は public=公開 / soon=準備中 / hidden=非表示。status は done=開発完了 / dev=開発中。",
   "games": [
     {
+      "id": "Moff-para",
+      "title": "もふもふパラダイス",
+      "genres": [
+        "育成"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "森の木のロッジで、ふしぎな生きもの「もふもふ」を育てよう。お世話・ミニゲーム・もようがえ、育て方で変わる11種の最終進化と、毛色が受けつがれる世代交代。",
+      "thumb": "thumbs/Moff-para.webp",
+      "emoji": "🧶",
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "defence-castle",
+      "title": "戦国・城ディフェンス",
+      "genres": [
+        "ストラテジー",
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "お城さんぽの3Dマップで合戦！足軽・弓・騎馬の三すくみで、攻め寄せる大軍から天守を守り抜く。小さな城から始めて、最後は大坂の陣へ。",
+      "thumb": "thumbs/defence-castle.webp",
+      "emoji": "⚔️",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "defence-castle-world",
+      "title": "世界さんぽディフェンス",
+      "genres": [
+        "ストラテジー",
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "url": "https://32miya.github.io/defence-castle/world/",
+      "repo": "https://github.com/32miya/defence-castle/tree/main/world",
+      "desc": "世界の名城に押し寄せる魔物の群れを、塔・城壁・投石機で迎え撃つタワーディフェンス。ドイツの古城から伝説の大陸アトランティスへ。全11ステージ・難易度4段階・無限モード。",
+      "thumb": "thumbs/defence-castle-world.webp",
+      "emoji": "🏰",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "itami-check",
+      "title": "からだの痛みチェック",
+      "genres": [
+        "ツール"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "人体図の痛い場所をタップして質問に答えると、考えられる病気・対処法・危険度の目安がわかる。正面・背面・側面の細かい部位に対応。※医師の診断に代わるものではありません",
+      "thumb": "thumbs/itami-check.webp",
+      "emoji": "🩺",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "wax-museum-sanpo",
+      "title": "霧ノ森 蝋人形館さんぽ",
+      "genres": [
+        "散策・3D",
+        "ホラー"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "霧の立ちこめる森の奥、古い屋敷に眠る蝋人形の館を歩いて巡る3D散策ホラー。「あの夜」と「現在（廃墟）」を切り替え、11の部屋と言い伝えを探る。",
+      "emoji": "🕯️",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "oshiro",
+      "title": "お城さんぽ（城選び）",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "url": "https://32miya.github.io/oshiro/",
+      "repo": "https://github.com/32miya/32miya.github.io/tree/main/oshiro",
+      "desc": "全11城の3D散策シリーズの入口。城郭絵図と築城年表から城を選んで登城。天守の最上階で御城印、名所で見どころ札を集めよう。",
+      "thumb": "thumbs/oshiro.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "sekai",
+      "title": "世界さんぽ（旅先えらび）",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "url": "https://32miya.github.io/sekai/",
+      "repo": "https://github.com/32miya/32miya.github.io/tree/main/sekai",
+      "desc": "世界の名所と伝説の都を3Dで歩く、お城さんぽの世界版の入口。地図から旅先を選び、塔や最上階に登って査証印を集めよう。",
+      "thumb": "thumbs/sekai.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "32miya-himeji-castle",
+      "title": "姫路城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "姫路城（白鷺城・兵庫県姫路市）を3Dで歩いて巡る。見どころは迷路のような登城道、西の丸の百間廊下。現代⇄江戸時代を切り替えられる。",
+      "thumb": "oshiro/img/himeji.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "32miya-32miya-hikone-castle",
+      "title": "彦根城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "彦根城（金亀城・滋賀県彦根市）を3Dで歩いて巡る。見どころは天秤櫓と廊下橋、玄宮園から望む天守。現代⇄江戸時代を切り替えられる。",
+      "thumb": "oshiro/img/hikone.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "32miya-inuyama-castle",
+      "title": "犬山城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "犬山城（白帝城・愛知県犬山市）を3Dで歩いて巡る。見どころは木曽川の断崖、最上階の廻縁からの眺め。現代⇄江戸時代を切り替えられる。",
+      "thumb": "oshiro/img/inuyama.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "32miya-kumamoto-castle",
+      "title": "熊本城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "熊本城（銀杏城・熊本県熊本市）を3Dで歩いて巡る。見どころは武者返しの高石垣、宇土櫓、52日間の籠城。現代⇄江戸時代⇄西南戦争を切り替えられる。",
+      "thumb": "oshiro/img/kumamoto.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "32miya-aizu-castle",
+      "title": "会津若松城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "会津若松城（鶴ヶ城・福島県会津若松市）を3Dで歩いて巡る。見どころは赤瓦の天守、白虎隊と娘子隊、約1か月の籠城。現代⇄江戸時代⇄戊辰戦争を切り替えられる。",
+      "thumb": "oshiro/img/aizu.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "32miya-matsuyama-castle",
+      "title": "松山城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "松山城（金亀城・勝山城・愛媛県松山市）を3Dで歩いて巡る。見どころは連立式天守を中から一周、隠門と登り石垣。現代⇄寛永のころを切り替えられる。",
+      "thumb": "oshiro/img/matsuyama.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "32miya-32miya-azuchi-castle",
+      "title": "安土城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "安土城（幻の天主・滋賀県近江八幡市）を3Dで歩いて巡る。見どころは大手道の石段、絢爛たる幻の天主。現代⇄信長の時代を切り替えられる。",
+      "thumb": "oshiro/img/azuchi.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "32miya-32miya-bitchu-matsuyama-castle-",
+      "title": "備中松山城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "備中松山城（天空の山城・岡山県高梁市）を3Dで歩いて巡る。見どころは雲海に浮かぶ山城、岩盤上の石垣。現代⇄江戸時代を切り替えられる。",
+      "thumb": "oshiro/img/bitchu.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "32miya-32miya-edo-castle-",
+      "title": "江戸城さんぽ",
+      "genres": [
+        "お城さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "江戸城（千代田城・東京都千代田区）を3Dで歩いて巡る。見どころは日本一の高さの寛永の天守、本丸御殿の表・中奥・大奥。現代⇄江戸時代⇄明暦の大火を切り替えられる。",
+      "thumb": "oshiro/img/edo.webp",
+      "emoji": "🏯",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "32miya-sagrada-familia-sanpo",
+      "title": "サグラダ・ファミリアさんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "サグラダ・ファミリア（スペイン・バルセロナ）を3Dで歩いて巡る。見どころは樹の柱の森、東西のステンドグラス、生誕の塔の橋。時代は1926年⇄現在⇄完成予想を切り替えられる。",
+      "thumb": "sekai/img/sagrada.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "atlantis-sanpo",
+      "title": "アトランティスさんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "アトランティス（大西洋・ヘラクレスの柱の外（伝承））を3Dで歩いて巡る。見どころは三重の水の環、オリハルコンの城壁、ポセイドン神殿。時代は繁栄の時代⇄沈む日⇄海の底を切り替えられる。",
+      "thumb": "sekai/img/atlantis.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "VERSAILLES",
+      "title": "ヴェルサイユ宮殿さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "ヴェルサイユ宮殿（フランス・ヴェルサイユ）を3Dで歩いて巡る。見どころは鏡の間、王の大居室、ラトナとアポロンの泉、大運河、トリアノンと王妃の村里。時代はルイ14世の時代⇄マリー・アントワネットの時代⇄現在を切り替えられる。",
+      "thumb": "sekai/img/versailles.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "windsor-castle-sanpo",
+      "title": "ウィンザー城さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "ウィンザー城（イギリス・バークシャー州ウィンザー）を3Dで歩いて巡る。見どころは丘の上の円塔、聖ジョージ礼拝堂、ステート・アパートメント、衛兵交代、ロング・ウォーク。時代は現在⇄1348年（ガーター騎士団の創設）を切り替えられる。",
+      "thumb": "sekai/img/windsor.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "neuschwanstein-sanpo",
+      "title": "ノイシュヴァンシュタイン城さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "ノイシュヴァンシュタイン城（ドイツ・バイエルン州シュヴァンガウ）を3Dで歩いて巡る。見どころは玉座の間、歌人の間、洞窟、マリエン橋からの眺め、霧と雪の城。時代は1886年 王の時代⇄現在⇄夢の完成図を切り替えられる。",
+      "thumb": "sekai/img/neuschwanstein.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "mont-saint-michel-sanpo",
+      "title": "モン・サン・ミシェルさんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "モン・サン・ミシェル（フランス・ノルマンディー）を3Dで歩いて巡る。見どころは満潮で海に浮かぶ姿、ラ・メルヴェイユの回廊、グランド・リュ、干潮の干潟歩き。時代は中世の巡礼（1530年ごろ）⇄監獄の時代（1840年ごろ）⇄現在を切り替えられる。",
+      "thumb": "sekai/img/montsaintmichel.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "alhambra-sanpo",
+      "title": "アルハンブラ宮殿さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "アルハンブラ宮殿（スペイン・グラナダ）を3Dで歩いて巡る。見どころはライオンの中庭、池に塔が映るアラヤネスの中庭、ムカルナスの天井、夏の離宮ヘネラリフェ。時代はナスル朝の時代⇄カルロス5世の時代⇄現在を切り替えられる。",
+      "thumb": "sekai/img/alhambra.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "heidelberg-castle-sanpo",
+      "title": "ハイデルベルク城さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "ハイデルベルク城（ドイツ・バーデン＝ヴュルテンベルク州）を3Dで歩いて巡る。見どころはオットハインリヒ館、フリードリヒ館、大酒樽とペルケオ像、爆破された火薬塔、大テラスからの旧市街。時代は1618年 黄金時代⇄1830年ごろ ロマン主義の廃墟⇄現在を切り替えられる。",
+      "thumb": "sekai/img/heidelberg.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "alcazar-sanpo",
+      "title": "アルカサル城さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "アルカサル城（スペイン・セゴビア）を3Dで歩いて巡る。見どころは玉座の間、ガレー船の間、王たちの間（52体の王）、フアン2世の塔の152段。時代は1474年 イサベル女王の即位⇄1790年代 王立砲兵学校⇄現在を切り替えられる。",
+      "thumb": "sekai/img/alcazar.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "prague-castle",
+      "title": "プラハ城さんぽ",
+      "genres": [
+        "世界さんぽ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "プラハ城（チェコ・プラハ）を3Dで歩いて巡る。見どころは聖ヴィート大聖堂と高さ55mの大塔、黄金の小路、旧王宮、カレル橋からの眺め。時代は1370年ごろ カレル4世⇄1600年ごろ ルドルフ2世⇄現在を切り替えられる。",
+      "thumb": "sekai/img/prague.webp",
+      "emoji": "🌍",
+      "updated": "2026-11-27"
+    },
+    {
       "id": "rokuro",
       "title": "ろくろ",
       "genres": [
@@ -18,25 +364,27 @@
       "id": "32miya-osaka-castle",
       "title": "大阪城さんぽ",
       "genres": [
-        "散策・3D"
+        "お城さんぽ"
       ],
       "status": "dev",
-      "desc": "大阪城と二の丸を3Dで歩いて巡る散策アプリ。太閤・豊臣秀吉の時代の大坂城モードも。",
+      "desc": "大阪城（錦城・大阪府大阪市）を3Dで歩いて巡る。見どころは金の伏虎が輝く天守、巨石の桜門枡形。現代⇄太閤の時代を切り替えられる。",
       "emoji": "🏯",
-      "updated": "2026-10-23",
-      "vis": "public"
+      "updated": "2026-11-27",
+      "vis": "public",
+      "thumb": "oshiro/img/osaka.webp"
     },
     {
       "id": "matsumoto-castle",
       "title": "松本城さんぽ",
       "genres": [
-        "散策・3D"
+        "お城さんぽ"
       ],
       "status": "dev",
-      "desc": "国宝・松本城と城下町（縄手通り・中町通り）をスマホで歩ける3D散策アプリ。天守の中や江戸時代モードも。",
+      "desc": "松本城（深志城・長野県松本市）を3Dで歩いて巡る。見どころは黒い五重天守と朱塗りの埋橋、縄手通り。現代⇄江戸時代を切り替えられる。",
       "emoji": "🏯",
-      "updated": "2026-10-21",
-      "vis": "public"
+      "updated": "2026-11-22",
+      "vis": "public",
+      "thumb": "oshiro/img/matsumoto.webp"
     },
     {
       "id": "gravity-dentetsu2-",

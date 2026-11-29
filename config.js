@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   // GitHub Pages を有効にしたリポジトリを自動で一覧に追加する（新しく見つかったものは「準備中」で表示）
   autoDiscover: true,
   // 自動追加しないリポジトリ名
-  exclude: ["32miya.github.io", "GRQBGM", "game-portal"],
+  exclude: ["32miya.github.io", "GRQBGM", "game-portal", "prague-castle-sanpo"],
 
   // ゲームを新しいタブで開く（false にすると同じタブで開く）
   openInNewTab: true,
