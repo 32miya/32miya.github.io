@@ -15,5 +15,5 @@ window.SITE_CONFIG = {
   // ===== プレイ回数・コメント・管理設定の保存先（Google Apps Script のウェブアプリURL）=====
   // 例: "https://script.google.com/macros/s/XXXXXXXX/exec"
   // 空のままだと「デモモード」（この端末の中だけで数える・管理画面は使えない）になります。
-  apiUrl: ""
+  apiUrl: "https://script.google.com/macros/s/AKfycbxaN6ja1H9Qhnat72fOF8yjHkKmw8X_fkdwrt_E8rYD81Fo6xgzXdZSo3fE1bZo8Wz9Pg/exec"
 };
