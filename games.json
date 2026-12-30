@@ -2,6 +2,61 @@
   "_help": "ゲーム一覧の初期値。管理画面で変更した内容（公開/準備中/非表示・開発状況・説明など）はサーバー側が優先されます。vis は public=公開 / soon=準備中 / hidden=非表示。status は done=開発完了 / dev=開発中。",
   "games": [
     {
+      "id": "derby-stadium",
+      "title": "ダービースタジアム",
+      "genres": [
+        "育成",
+        "ボード・パーティ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "競走馬を育てて配合し、血をつないで最強の一頭へ。2〜8人で同じ年月を同時に進めるオンライン対戦（試作版）と、ひとりで遊べる牧場モード。",
+      "thumb": "thumbs/derby-stadium.webp",
+      "emoji": "🏇",
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "gravity-quest-v3",
+      "title": "GRAVITY QUEST v4",
+      "genres": [
+        "RPG"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "王道コマンドRPG「GRAVITY QUEST」を、マップや物語はそのままに中身を作り直した最新版（プロトタイプ）。",
+      "thumb": "thumbs/gravity-quest-v3.webp",
+      "emoji": "⚔️",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oukajukugo",
+      "title": "桜花熟語帖",
+      "genres": [
+        "パズル",
+        "クイズ"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "舞い散る桜の花びらに書かれた漢字を正しい順にタップして、四字熟語を咲かせる60秒勝負。穴埋めモード、昼桜（初級）と夜桜（上級）。",
+      "thumb": "thumbs/oukajukugo.webp",
+      "emoji": "🌸",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "ekakiuta",
+      "title": "えかきうたパーティー",
+      "genres": [
+        "ボード・パーティ",
+        "音楽・リズム"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "うたに合わせて、みんなでいっせいにお絵かき！部屋を作ってコードを送れば、最大4人でリアルタイムに描き合えるオンラインゲーム。",
+      "thumb": "thumbs/ekakiuta.webp",
+      "emoji": "✏️",
+      "updated": "2026-12-05"
+    },
+    {
       "id": "Moff-para",
       "title": "もふもふパラダイス",
       "genres": [
@@ -12,7 +67,7 @@
       "desc": "森の木のロッジで、ふしぎな生きもの「もふもふ」を育てよう。お世話・ミニゲーム・もようがえ、育て方で変わる11種の最終進化と、毛色が受けつがれる世代交代。",
       "thumb": "thumbs/Moff-para.webp",
       "emoji": "🧶",
-      "updated": "2026-11-29"
+      "updated": "2026-12-07"
     },
     {
       "id": "defence-castle",
@@ -397,7 +452,7 @@
       "desc": "日本縦断すごろく＋全員参加のご当地クイズ。止まった駅の物件を買い占めろ！オンライン対戦対応。",
       "thumb": "thumbs/gravity-dentetsu2-.webp",
       "emoji": "🚃",
-      "updated": "2026-10-20",
+      "updated": "2026-12-11",
       "vis": "public"
     },
     {
