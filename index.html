@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HTMMゲーム館</title>
-<meta name="description" content="ブラウザですぐ遊べる自作ゲーム集。画像をタップするとそのままゲームが始まります。">
+<meta name="description" content="ブラウザですぐ遊べる自作ゲーム集。スマホでもすぐ遊べます。">
 <meta property="og:title" content="HTMMゲーム館">
 <meta property="og:description" content="ブラウザですぐ遊べる自作ゲーム集">
 <meta property="og:type" content="website">
@@ -32,70 +32,110 @@ a{color:inherit}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
-header.top{padding:calc(28px + env(safe-area-inset-top)) 0 8px;text-align:center}
-.logo{font-family:"DotGothic16",monospace;font-size:clamp(30px,7vw,48px);letter-spacing:.06em;margin:0;line-height:1.2;
-  background:linear-gradient(180deg,#fff 0%,#ffd38a 60%,#ff9a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0006)}
-.tagline{color:var(--sub);margin:6px 0 0;font-size:14px}
-.stats{display:flex;justify-content:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
-.stat{background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--sub)}
-.stat b{font-family:"DotGothic16",monospace;color:var(--ink);font-size:17px;font-weight:400;margin:0 2px}
-.demo{margin:14px auto 0;max-width:560px;font-size:12px;color:#ffd38a;background:#ffb5471a;border:1px dashed #ffb54766;border-radius:10px;padding:8px 12px}
+/* ---------- ヘッダー（小さく） ---------- */
+header.top{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:4px}
+.hrow{display:flex;align-items:center;gap:8px}
+.logo{font-family:"DotGothic16",monospace;font-size:clamp(24px,6.4vw,38px);letter-spacing:.04em;margin:0;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(180deg,#fff 0%,#ffd38a 60%,#ff9a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0006)}
+.ibtn{flex:none;position:relative;height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;cursor:pointer}
+.ibtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.ibtn .on{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg)}
+.sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--sub);font-size:12.5px;margin:4px 0 0}
+.sub b{font-family:"DotGothic16",monospace;color:var(--ink);font-weight:400;font-size:15px;margin:0 1px}
+.sub .dotsep{opacity:.5}
+@media(max-width:480px){#tagline,#tagline+.dotsep{display:none}}
+.demo{margin:10px 0 0;font-size:12px;color:#ffd38a;background:#ffb5471a;border:1px dashed #ffb54766;border-radius:10px;padding:8px 12px}
 
-.controls{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,transparent);padding:14px 0 10px;margin-top:10px}
-.row1{display:flex;gap:8px;flex-wrap:wrap}
-.search{flex:1 1 220px;position:relative}
-.search input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 38px;outline:none;font-size:16px}
-.search input:focus{border-color:var(--accent)}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
-.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{border:0;background:none;padding:7px 12px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--sub);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:0 1px 0 #ffffff14 inset}
-select.sort{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* ---------- 画面上部に残る帯（ジャンルだけ） ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(15,18,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0a;margin-top:10px}
+.searchrow{position:relative;padding:10px 0 0}
+.searchrow input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 40px 10px 38px;outline:none;font-size:16px}
+.searchrow input:focus{border-color:var(--accent)}
+.searchrow svg{position:absolute;left:12px;top:calc(50% + 5px);transform:translateY(-50%);opacity:.6}
+.searchrow .clr{position:absolute;right:6px;top:calc(50% + 5px);transform:translateY(-50%);border:0;background:none;color:var(--sub);font-size:20px;width:32px;height:32px;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
 .chip small{opacity:.6;margin-left:4px}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 
-.result{color:var(--mute);font-size:12px;margin:6px 2px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;padding-bottom:40px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#454e80}
-.thumb{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#0a0c18;text-decoration:none}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s}
-.card:hover .thumb img{transform:scale(1.04)}
-.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
-.ph .em{font-size:64px;filter:drop-shadow(0 6px 12px #0008)}
-.ph .t{font-weight:800;font-size:16px;line-height:1.35}
-.play-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent 40%,#000a);opacity:0;transition:opacity .2s}
-.card:hover .play-ov,.thumb:focus-visible .play-ov{opacity:1}
-.play-btn{width:58px;height:58px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px #0008}
-.card.soon{opacity:.85}
-.card.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
-.card.soon .thumb img,.card.soon .ph{filter:grayscale(.85) blur(3px) brightness(.55)}
-.card.soon .thumb{cursor:default}
-.soon-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-shadow:0 2px 8px #000}
-.soon-ov b{font-size:20px;letter-spacing:.2em}
-.soon-ov small{font-size:12px;opacity:.85}
-.badges{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
-.badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);line-height:1.4;white-space:nowrap}
+/* ---------- 棚（横スクロール） ---------- */
+main{padding-bottom:24px}
+.shelf{margin:16px 0 4px}
+.sh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.sh h2{font-size:17px;margin:0;font-weight:800}
+.sh small{color:var(--mute);font-size:12px}
+.sh .all{margin-left:auto;border:0;background:none;color:var(--accent);font-size:13px;cursor:pointer;padding:4px 0;white-space:nowrap}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 8px;margin:0 -16px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:1212px){.rail{margin:0;padding:2px 0 8px}}
+
+/* ---------- カード（タイル） ---------- */
+.tile{flex:none;width:clamp(132px,38vw,176px);scroll-snap-align:start;border:0;background:none;padding:0;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:14px}
+.tthumb{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0a0c18;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.tile:hover .tthumb{transform:translateY(-2px);border-color:#454e80}
+.tile:active .tthumb{transform:scale(.97)}
+.tthumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center}
+.ph .em{font-size:52px;filter:drop-shadow(0 6px 12px #0008)}
+.ph .t{font-weight:800;font-size:14px;line-height:1.35}
+.tt{font-weight:800;font-size:14px;line-height:1.35;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tm{font-size:11.5px;color:var(--sub);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:-2px}
+.tm b{font-family:"DotGothic16",monospace;font-weight:400;color:var(--ink);font-size:13px}
+.badges{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none}
+.badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);line-height:1.4;white-space:nowrap}
 .b-done{background:#0e2a1fdd;color:var(--done);border:1px solid #3ddc9766}
 .b-dev{background:#2c2008dd;color:var(--dev);border:1px solid #ffb54766}
 .b-new{background:#0b2433dd;color:var(--new);border:1px solid #5cc8ff66}
 .b-soon{background:#1e1838dd;color:var(--soon);border:1px solid #b9a7ff66}
 .b-hidden{background:#20222edd;color:var(--hid);border:1px solid #8a8fa866}
-.rank{position:absolute;top:8px;right:8px;background:#000a;border-radius:999px;font-size:12px;padding:2px 8px;font-weight:800;color:#ffd38a;pointer-events:none}
-.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.title{font-weight:800;font-size:15px;line-height:1.35;margin:0}
-.genres{display:flex;gap:4px;flex-wrap:wrap}
-.g{font-size:11px;color:var(--sub);background:#ffffff0d;border-radius:6px;padding:1px 7px}
-.desc{font-size:12.5px;color:var(--sub);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px;font-size:12px;color:var(--sub)}
-.meta b{font-family:"DotGothic16",monospace;font-weight:400;color:var(--ink);font-size:14px}
-.more{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--ink)}
-.more:hover{border-color:var(--accent);color:var(--accent)}
+.b-series{background:#2a1838dd;color:#e8b8ff;border:1px solid #d38cff66}
+.rk{position:absolute;left:6px;bottom:2px;font-family:"DotGothic16",monospace;font-size:44px;line-height:1;color:#fff;text-shadow:0 2px 0 #000,0 0 12px #000c;pointer-events:none}
+.rk.r1{color:#ffd54a}.rk.r2{color:#e3e8f5}.rk.r3{color:#f0a76a}
+.tile.soon .tthumb img,.tile.soon .ph{filter:grayscale(.85) blur(2px) brightness(.5)}
+.soon-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:.2em;text-shadow:0 2px 8px #000}
+/* シリーズの大きいカード */
+.tile.wide{width:clamp(250px,78vw,380px)}
+.tile.wide .tthumb{aspect-ratio:16/10}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.collage img,.collage .ph{width:100%;height:100%;object-fit:cover;object-position:top}
+.collage .ph .t{display:none}.collage .ph .em{font-size:30px}
+.wov{position:absolute;inset:0;background:linear-gradient(transparent 35%,#000d);display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px}
+.wov b{font-size:20px;line-height:1.2;text-shadow:0 2px 6px #000}
+.wov span{font-size:12px;color:#e8e9f3}
+
+/* ---------- 絞り込み・検索の結果（2列） ---------- */
+.gridhead{display:flex;align-items:center;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.gridhead h2{font-size:17px;margin:0}
+.gridhead small{color:var(--mute);font-size:12px}
+.gridhead .back{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 12px;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding-bottom:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 16px}}
+.grid .tile{width:auto}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
+
+/* ---------- 下から出る画面（絞り込み・シリーズ） ---------- */
+dialog.bs{max-width:560px}
+.bsbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;margin:16px;padding:18px 18px 20px;position:relative;max-height:min(88dvh,760px);overflow:auto}
+@media(max-width:700px){dialog.bs{margin:auto 0 0;max-width:100vw}.bsbox{margin:0;border-radius:20px 20px 0 0;max-height:88dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+.bsbox h2{font-size:18px;margin:0 44px 12px 0}
+.bsbox h3{font-size:13px;color:var(--sub);margin:16px 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--accent);background:#ffb5471f;color:var(--accent);font-weight:700}
+.bsfoot{display:flex;gap:10px;margin-top:20px}
+.bsfoot .btn{flex:1;padding:12px}
+.slist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sitem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;width:100%;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sitem:active{transform:scale(.99)}
+.sth{width:56px;height:70px;border-radius:10px;overflow:hidden;background:#0a0c18}
+.sth img,.sth .ph{width:100%;height:100%;object-fit:cover;object-position:top}
+.sth .ph .t{display:none}.sth .ph .em{font-size:26px}
+.sitem b{display:block;font-size:14.5px;line-height:1.35}
+.sitem small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:12px}
+.sitem .pc{font-size:12px;color:var(--sub);white-space:nowrap}
+.hub{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:12px;border-radius:14px;border:1px solid #d38cff66;background:#2a18384d;color:#f0d6ff;text-decoration:none;font-weight:700;font-size:14px}
 
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(860px,100vw);width:100%;max-height:100dvh;margin:auto}
 dialog::backdrop{background:#05060ecc;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -103,7 +143,7 @@ dialog::backdrop{background:#05060ecc;backdrop-filter:blur(4px);-webkit-backdrop
 @media(max-width:700px){.sheet{grid-template-columns:1fr;margin:0;border-radius:20px 20px 0 0;max-height:94dvh;overflow:auto}#dlg{margin:auto 0 0}}
 .s-img{position:relative;background:#0a0c18;min-height:260px}
 .s-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-@media(max-width:700px){.s-img{aspect-ratio:16/11}}
+@media(max-width:700px){.s-img{aspect-ratio:16/10;min-height:0}}
 .s-main{padding:20px 20px 22px;overflow:auto;display:flex;flex-direction:column;gap:12px}
 .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer;z-index:2}
 .s-title{font-size:21px;font-weight:800;margin:0;line-height:1.35}
@@ -208,47 +248,32 @@ footer button{background:none;border:0;padding:0;cursor:pointer;font-size:12px;t
 </head>
 <body>
 <header class="top wrap">
-  <h1 class="logo" id="siteName">HTMMゲーム館</h1>
-  <p class="tagline" id="tagline">ブラウザですぐ遊べる自作ゲーム集</p>
-  <div class="stats">
-    <span class="stat">収録 <b id="stGames">-</b> 本</span>
-    <span class="stat">総プレイ <b id="stPlays">-</b> 回</span>
+  <div class="hrow">
+    <h1 class="logo" id="siteName">HTMMゲーム館</h1>
+    <button class="ibtn" id="qBtn" type="button" aria-label="ゲームを検索" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ibtn" id="fBtn" type="button" aria-label="絞り込み・並び替え"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>絞り込み<span class="on" id="fOn" hidden></span></button>
   </div>
+  <p class="sub"><span id="tagline">ブラウザですぐ遊べる自作ゲーム集</span><span class="dotsep">・</span><span><b id="stGames">-</b>本</span><span class="dotsep">・</span><span>総プレイ<b id="stPlays">-</b>回</span></p>
   <div class="demo" id="demoNote" hidden>デモモード：サーバー（config.js の apiUrl）が未設定のため、プレイ回数はこの端末の中だけで数えています。</div>
 </header>
 
-<section class="controls">
+<section class="bar">
   <div class="wrap">
-    <div class="row1">
-      <label class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="ゲームを探す" aria-label="ゲームを検索">
-      </label>
-      <div class="seg" role="group" aria-label="開発状況">
-        <button data-st="all" aria-pressed="true">すべて</button>
-        <button data-st="done" aria-pressed="false">開発完了</button>
-        <button data-st="dev" aria-pressed="false">開発中</button>
-      </div>
-      <select class="sort" id="sort" aria-label="並び替え">
-        <option value="updated">更新が新しい順</option>
-        <option value="plays">プレイ回数が多い順</option>
-        <option value="title">名前順</option>
-        <option value="genre">ジャンル順</option>
-      </select>
+    <div class="searchrow" id="searchRow" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ゲーム名・ジャンルで探す" aria-label="ゲームを検索" enterkeyhint="search">
+      <button class="clr" id="qClear" type="button" aria-label="検索をやめる">×</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="ジャンル"></div>
   </div>
 </section>
 
-<main class="wrap">
-  <div class="result" id="result"></div>
-  <div class="grid" id="grid">
-    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
-  </div>
+<main class="wrap" id="main">
+  <div class="shelf"><div class="rail"><div class="skel" style="width:150px;flex:none"></div><div class="skel" style="width:150px;flex:none"></div><div class="skel" style="width:150px;flex:none"></div></div></div>
 </main>
 
 <footer class="wrap">
-  画像をタップするとゲームが始まります ・ <a id="ghLink" href="https://github.com/32miya" target="_blank" rel="noopener">GitHub</a> ・ <button id="adminLink" type="button">管理者</button>
+  遊びたいゲームをタップ → 紹介画面の「▶ 遊ぶ」で始まります ・ <a id="ghLink" href="https://github.com/32miya" target="_blank" rel="noopener">GitHub</a> ・ <button id="adminLink" type="button">管理者</button>
 </footer>
 
 <!-- 詳細 -->
@@ -261,7 +286,7 @@ footer button{background:none;border:0;padding:0;cursor:pointer;font-size:12px;t
       <h2 class="s-title" id="dTitle"></h2>
       <p class="s-desc" id="dDesc"></p>
       <div class="s-meta" id="dMeta"></div>
-      <a class="playbig" id="dPlay" href="#">▶ ゲームを始める</a>
+      <a class="playbig" id="dPlay" href="#">▶ 遊ぶ</a>
       <div class="links"><a id="dRepo" href="#" target="_blank" rel="noopener">ソースコード（GitHub）</a><button id="dShare" type="button">このゲームのURLをコピー</button></div>
       <h3 class="ch">製作者に感想を送る</h3>
       <p class="note">送ったコメントは製作者だけが読みます（サイトには表示されません）</p>
@@ -288,6 +313,41 @@ footer button{background:none;border:0;padding:0;cursor:pointer;font-size:12px;t
     <div class="pin-err" id="pinErr"></div>
     <button class="playbig" id="pinBtn" type="submit">ログイン</button>
   </form>
+</dialog>
+
+<!-- 絞り込み・並び替え -->
+<dialog id="fDlg" class="bs" aria-labelledby="fTitle">
+  <div class="bsbox">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <h2 id="fTitle">絞り込み・並び替え</h2>
+    <h3>開発状況</h3>
+    <div class="opts" id="fSt">
+      <button class="opt" data-st="all">すべて</button>
+      <button class="opt" data-st="done">開発完了</button>
+      <button class="opt" data-st="dev">開発中</button>
+    </div>
+    <h3>並び替え</h3>
+    <div class="opts" id="fSort">
+      <button class="opt" data-sort="updated">更新が新しい順</button>
+      <button class="opt" data-sort="plays">プレイ回数が多い順</button>
+      <button class="opt" data-sort="title">名前順</button>
+      <button class="opt" data-sort="genre">ジャンル順</button>
+    </div>
+    <div class="bsfoot">
+      <button class="btn ghost" type="button" id="fReset">元に戻す</button>
+      <button class="btn" type="button" data-close style="background:var(--accent);color:var(--accent-ink)">決定</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- シリーズ -->
+<dialog id="sDlg" class="bs" aria-labelledby="sTitle">
+  <div class="bsbox">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <h2 id="sTitle"></h2>
+    <div id="sHub"></div>
+    <ul class="slist" id="sList"></ul>
+  </div>
 </dialog>
 
 <!-- 管理画面 -->
@@ -418,7 +478,7 @@ async function loadPublic(){
   if(cached){try{const c=JSON.parse(cached);plays=c.plays||{};overrides=c.games||{}}catch{}}
 }
 
-/* ---------- 一覧描画 ---------- */
+/* ---------- 一覧描画（棚・シリーズ・2列） ---------- */
 const P = g => plays[g.id]||0;
 const isNew = g => g.updated && (Date.now()-new Date(g.updated))/864e5 < NEW_DAYS;
 const dstr = d => {if(!d)return"";const x=new Date(d);return `${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()}`};
@@ -437,18 +497,112 @@ function badges(g,admin){
   return h;
 }
 const visible = () => games.filter(g=>g.vis!=="hidden");
+const publicGames = () => games.filter(g=>g.vis==="public");
 
-function renderChips(pool){
+/* シリーズ（1枚のカードにまとめる） */
+const SERIES = (C.series||[{name:"お城さんぽ",hub:"oshiro",unit:"城"},{name:"世界さんぽ",hub:"sekai",unit:"か所"}]);
+const seriesOf = g => SERIES.find(s=>g.genres[0]===s.name && g.id!==s.hub);
+const isHubOf = g => SERIES.find(s=>s.hub===g.id);
+function seriesItem(s){
+  const pub=publicGames();
+  const members=pub.filter(g=>seriesOf(g)===s).sort((a,b)=>new Date(b.updated||0)-new Date(a.updated||0));
+  const hub=pub.find(g=>g.id===s.hub)||null;
+  if(!members.length && !hub) return null;
+  const all=hub?[hub,...members]:members;
+  return {series:s, id:"series:"+s.name, title:s.name, members, hub,
+    plays:all.reduce((n,g)=>n+P(g),0),
+    updated:all.reduce((m,g)=>Math.max(m,new Date(g.updated||0).getTime()),0),
+    isNew:members.some(isNew)};
+}
+/* シリーズの城・名所とその入口を、シリーズ1枚に置き換える */
+function collapse(list){
+  const out=[], seen=new Set();
+  for(const g of list){
+    const s=seriesOf(g)||isHubOf(g);
+    if(!s){out.push(g);continue}
+    if(seen.has(s.name)) continue;
+    seen.add(s.name); const it=seriesItem(s); if(it) out.push(it);
+  }
+  return out;
+}
+const PV = it => it.series ? it.plays : P(it);
+const UPD = it => it.series ? it.updated : new Date(it.updated||0).getTime();
+
+function tileHTML(it,opt={}){
+  const rk = opt.rank ? `<span class="rk r${opt.rank}">${opt.rank}</span>` : "";
+  if(it.series){
+    const pics=[...it.members].slice(0,4); while(pics.length<4 && it.hub) {pics.push(it.hub);break}
+    if(opt.wide) return `<button class="tile wide" data-series="${esc(it.series.name)}" type="button">
+      <div class="tthumb"><div class="collage">${pics.map(g=>thumbHTML(g)).join("")}</div>
+        <div class="wov"><b>${esc(it.title)}</b><span>全${it.members.length}${esc(it.series.unit||"本")}を3Dで歩いて巡る ・ ▶ ${fmt(it.plays)}回</span></div></div>
+    </button>`;
+    const cover=it.hub||it.members[0];
+    return `<button class="tile" data-series="${esc(it.series.name)}" type="button">
+      <div class="tthumb">${thumbHTML(cover)}<div class="badges"><span class="badge b-series">シリーズ</span>${it.isNew?`<span class="badge b-new">NEW</span>`:""}</div>${rk}</div>
+      <p class="tt">${esc(it.title)}</p>
+      <div class="tm"><span>全${it.members.length}${esc(it.series.unit||"本")}</span><span>▶ <b>${fmt(it.plays)}</b></span></div>
+    </button>`;
+  }
+  const g=it;
+  if(g.vis==="soon") return `<button class="tile soon" data-soon="${esc(g.id)}" type="button">
+      <div class="tthumb">${thumbHTML(g)}<div class="soon-ov">準備中</div></div>
+      <p class="tt">${esc(g.title)}</p><div class="tm"><span>${esc(g.genres[0])}</span></div>
+    </button>`;
+  return `<button class="tile" data-open="${esc(g.id)}" type="button">
+      <div class="tthumb">${thumbHTML(g)}<div class="badges">${badges(g)}</div>${rk}</div>
+      <p class="tt">${esc(g.title)}</p>
+      <div class="tm"><span>${esc(g.genres[0])}</span><span>▶ <b>${fmt(P(g))}</b></span></div>
+    </button>`;
+}
+function shelfHTML(title,items,opt={}){
+  if(!items.length) return "";
+  const more = opt.genre ? `<button class="all" data-g="${esc(opt.genre)}" type="button">すべて見る ›</button>` : "";
+  return `<section class="shelf"><div class="sh"><h2>${esc(title)}</h2>${opt.note?`<small>${esc(opt.note)}</small>`:""}${more}</div>
+    <div class="rail">${items.map((it,i)=>tileHTML(it,{rank:opt.rank?i+1:0,wide:opt.wide})).join("")}</div></section>`;
+}
+
+const isHome = () => state.genre==="すべて" && !state.q.trim() && state.st==="all" && state.sort==="updated";
+
+function renderChips(){
+  const pool=visible();
   const count={};pool.forEach(g=>g.genres.forEach(x=>count[x]=(count[x]||0)+1));
   const names=["すべて",...Object.keys(count).sort((a,b)=>count[b]-count[a]||a.localeCompare(b,"ja"))];
   if(!names.includes(state.genre)) state.genre="すべて";
-  $("#chips").innerHTML=names.map(n=>`<button class="chip" data-g="${esc(n)}" aria-pressed="${n===state.genre}">${esc(n)}<small>${n==="すべて"?pool.length:count[n]}</small></button>`).join("");
+  $("#chips").innerHTML=names.map(n=>`<button class="chip" data-g="${esc(n)}" aria-pressed="${n===state.genre}">${esc(n)}${n==="すべて"?"":`<small>${count[n]}</small>`}</button>`).join("");
 }
-function render(){
-  const pool=visible().filter(g=>state.st==="all"||(g.vis==="public"&&g.status===state.st));
-  renderChips(pool);
+
+function renderHome(){
+  const pub=publicGames();
+  const items=collapse(pub);
+  let h="";
+  // 新着
+  h+=shelfHTML("新着・更新",[...items].sort((a,b)=>UPD(b)-UPD(a)).slice(0,12),{note:"最近つくった・直したゲーム"});
+  // 人気ランキング
+  const ranked=[...items].filter(it=>PV(it)>0).sort((a,b)=>PV(b)-PV(a)).slice(0,10);
+  if(ranked.length) h+=shelfHTML("人気ランキング",ranked,{rank:true,note:"みんなのプレイ回数"});
+  // シリーズ
+  const ser=SERIES.map(seriesItem).filter(Boolean);
+  if(ser.length) h+=shelfHTML("3Dさんぽシリーズ",ser,{wide:true});
+  // ジャンル別（シリーズの城・名所は除く）
+  const solo=pub.filter(g=>!seriesOf(g)&&!isHubOf(g));
+  const gc={};solo.forEach(g=>g.genres.forEach(x=>{if(!SERIES.some(s=>s.name===x))(gc[x]??=[]).push(g)}));
+  const used=new Set();
+  Object.keys(gc).filter(k=>gc[k].length>=3&&k!=="未分類").sort((a,b)=>gc[b].length-gc[a].length||a.localeCompare(b,"ja")).forEach(k=>{
+    const list=[...gc[k]].sort((a,b)=>UPD(b)-UPD(a)); list.forEach(g=>used.add(g.id));
+    h+=shelfHTML(k,list,{genre:k,note:`${list.length}本`});
+  });
+  const rest=solo.filter(g=>!used.has(g.id)).sort((a,b)=>UPD(b)-UPD(a));
+  if(rest.length) h+=shelfHTML("そのほか",rest,{note:`${rest.length}本`});
+  // 準備中
+  const soon=visible().filter(g=>g.vis==="soon");
+  if(soon.length) h+=shelfHTML("準備中",soon,{note:"もうすぐ公開"});
+  $("#main").innerHTML=h||`<div class="empty">ゲームがまだありません</div>`;
+}
+
+function renderGrid(){
   const q=state.q.trim().toLowerCase();
-  let list=pool.filter(g=>(state.genre==="すべて"||g.genres.includes(state.genre))
+  let list=visible().filter(g=>(state.st==="all"||(g.vis==="public"&&g.status===state.st))
+    &&(state.genre==="すべて"||g.genres.includes(state.genre))
     &&(!q||[g.title,g.desc,g.id,...g.genres].join(" ").toLowerCase().includes(q)));
   const by={
     updated:(a,b)=>new Date(b.updated||0)-new Date(a.updated||0),
@@ -456,34 +610,19 @@ function render(){
     title:(a,b)=>a.title.localeCompare(b.title,"ja"),
     genre:(a,b)=>a.genres[0].localeCompare(b.genres[0],"ja")||a.title.localeCompare(b.title,"ja")
   };
-  list.sort((a,b)=>((a.vis==="soon")-(b.vis==="soon"))||by[state.sort](a,b)||by.title(a,b));
-  const pub=visible().filter(g=>g.vis==="public");
-  const top=pub.filter(g=>P(g)>0).sort((a,b)=>P(b)-P(a)).slice(0,3).map(g=>g.id);
-  const tgt=C.openInNewTab?` target="_blank" rel="noopener"`:"";
-  $("#result").textContent=`${list.length} 本のゲーム`;
-  $("#grid").innerHTML=list.length?list.map(g=>{
-    if(g.vis==="soon") return `<article class="card soon">
-      <div class="thumb">${thumbHTML(g)}<div class="badges">${badges(g)}</div><div class="soon-ov"><b>準備中</b><small>公開までお待ちください</small></div></div>
-      <div class="body"><h2 class="title">${esc(g.title)}</h2><div class="genres">${g.genres.map(x=>`<span class="g">${esc(x)}</span>`).join("")}</div><p class="desc">${esc(g.desc)}</p></div>
-    </article>`;
-    const rk=top.indexOf(g.id);
-    return `<article class="card">
-      <a class="thumb" href="${esc(g.url)}"${tgt} data-play="${esc(g.id)}" aria-label="${esc(g.title)}を遊ぶ">
-        ${thumbHTML(g)}
-        <div class="badges">${badges(g)}</div>
-        ${rk>=0?`<span class="rank">${["👑 1位","🥈 2位","🥉 3位"][rk]}</span>`:""}
-        <div class="play-ov"><div class="play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2a1a00"><path d="M7 4v16l13-8z"/></svg></div></div>
-      </a>
-      <div class="body">
-        <h2 class="title">${esc(g.title)}</h2>
-        <div class="genres">${g.genres.map(x=>`<span class="g">${esc(x)}</span>`).join("")}</div>
-        <p class="desc">${esc(g.desc)}</p>
-        <div class="meta">
-          <span title="プレイ回数">▶ <b>${fmt(P(g))}</b> 回</span>
-          <button class="more" data-open="${esc(g.id)}">詳細・感想</button>
-        </div>
-      </div>
-    </article>`}).join(""):`<div class="empty">条件に合うゲームが見つかりませんでした</div>`;
+  list.sort((a,b)=>((a.vis==="soon")-(b.vis==="soon"))||((isHubOf(b)?1:0)-(isHubOf(a)?1:0))||by[state.sort](a,b)||by.title(a,b));
+  const head = q ? `「${esc(state.q.trim())}」の検索結果` : esc(state.genre==="すべて"?"すべてのゲーム":state.genre);
+  const sortLab={updated:"更新が新しい順",plays:"プレイ回数が多い順",title:"名前順",genre:"ジャンル順"}[state.sort];
+  const stLab=state.st==="all"?"":` ・ ${STATUS[state.st].label}だけ`;
+  $("#main").innerHTML=`<div class="gridhead"><h2>${head}</h2><small>${list.length}本 ・ ${sortLab}${stLab}</small><button class="back" type="button" data-home>← トップへ</button></div>
+    <div class="grid">${list.length?list.map(g=>tileHTML(g)).join(""):`<div class="empty">条件に合うゲームが見つかりませんでした</div>`}</div>`;
+}
+
+function render(){
+  renderChips();
+  isHome()?renderHome():renderGrid();
+  $("#fOn").hidden = state.st==="all" && state.sort==="updated";
+  const pub=publicGames();
   $("#stGames").textContent=pub.length;
   $("#stPlays").textContent=fmt(pub.reduce((s,g)=>s+P(g),0));
 }
@@ -686,16 +825,49 @@ $("#adReadAll").onclick=async()=>{
 };
 
 /* ---------- 共通イベント ---------- */
+const fDlg=$("#fDlg"), sDlg=$("#sDlg");
+function syncFilter(){
+  fDlg.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===state.st));
+  fDlg.querySelectorAll("[data-sort]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===state.sort));
+}
+function openSeries(name){
+  const s=SERIES.find(x=>x.name===name); const it=s&&seriesItem(s); if(!it) return;
+  const tgt=C.openInNewTab?' target="_blank" rel="noopener"':"";
+  $("#sTitle").textContent=`${it.title}（全${it.members.length}${it.series.unit||"本"}）`;
+  $("#sHub").innerHTML=it.hub?`<a class="hub" href="${esc(it.hub.url)}"${tgt} data-play="${esc(it.hub.id)}">🗺️ 地図や年表から選ぶ（${esc(it.hub.title)}）›</a>`:"";
+  $("#sList").innerHTML=it.members.map(g=>`<li><button class="sitem" type="button" data-open="${esc(g.id)}">
+      <div class="sth">${thumbHTML(g)}</div>
+      <div><b>${esc(g.title)}</b><small>${esc(g.desc||"")}</small></div>
+      <span class="pc">▶ ${fmt(P(g))}</span></button></li>`).join("");
+  if(!sDlg.open) sDlg.showModal();
+}
+function goHome(){state.genre="すべて";state.q="";state.st="all";state.sort="updated";$("#q").value="";$("#searchRow").hidden=true;$("#qBtn").setAttribute("aria-pressed","false");render();window.scrollTo({top:0})}
+function toTop(){const y=$(".bar").offsetTop; if(window.scrollY>y) window.scrollTo({top:y})}
+
 document.addEventListener("click",e=>{
-  const p=e.target.closest("[data-play]"); if(p && !e.target.closest("#admin")) recordPlay(p.dataset.play);
-  const o=e.target.closest("[data-open]"); if(o) openDetail(o.dataset.open);
-  const c=e.target.closest(".chip"); if(c){state.genre=c.dataset.g;render()}
+  if(e.target.closest("#admin")) return;
+  const p=e.target.closest("[data-play]"); if(p) recordPlay(p.dataset.play);
+  const o=e.target.closest("[data-open]"); if(o){openDetail(o.dataset.open);return}
+  const s=e.target.closest("[data-series]"); if(s){openSeries(s.dataset.series);return}
+  const so=e.target.closest("[data-soon]"); if(so){toast("このゲームは準備中です。公開までお待ちください");return}
+  const g=e.target.closest("[data-g]"); if(g){state.genre=g.dataset.g;render();toTop();
+    const chip=$(`#chips .chip[aria-pressed="true"]`); chip&&chip.scrollIntoView({inline:"center",block:"nearest"});return}
+  if(e.target.closest("[data-home]")){goHome();return}
+  const c=e.target.closest("[data-close]"); if(c){c.closest("dialog").close();return}
 });
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
-  state.st=b.dataset.st;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
-});
-$("#sort").onchange=e=>{state.sort=e.target.value;render()};
+[fDlg,sDlg].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+$("#fBtn").onclick=()=>{syncFilter();fDlg.showModal()};
+fDlg.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{state.st=b.dataset.st;syncFilter();render()});
+fDlg.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{state.sort=b.dataset.sort;syncFilter();render()});
+$("#fReset").onclick=()=>{state.st="all";state.sort="updated";syncFilter();render()};
+$("#qBtn").onclick=()=>{
+  const row=$("#searchRow"), show=row.hidden;
+  if(!show){$("#qClear").click();return}
+  row.hidden=false;$("#qBtn").setAttribute("aria-pressed","true");toTop();setTimeout(()=>$("#q").focus(),30);
+};
+$("#qClear").onclick=()=>{$("#q").value="";state.q="";$("#searchRow").hidden=true;$("#qBtn").setAttribute("aria-pressed","false");render()};
 $("#q").oninput=e=>{state.q=e.target.value;render()};
+$("#q").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 
 /* ---------- 起動 ---------- */
@@ -704,7 +876,7 @@ try{
   try{const c=JSON.parse(LS.get("portal_pub_cache")||"null");if(c&&online){plays=c.plays||{};overrides=c.games||{}}}catch{}
   const [b] = await Promise.all([loadBase(), loadPublic()]);
   base=b; applyOverrides();
-}catch(e){console.error(e);$("#grid").innerHTML=`<div class="empty">games.json を読み込めませんでした</div>`}
+}catch(e){console.error(e);$("#main").innerHTML=`<div class="empty">games.json を読み込めませんでした</div>`}
 render();
 if(location.hash==="#admin") openPin();
 const m=location.hash.match(/^#g=(.+)$/); if(m) openDetail(decodeURIComponent(m[1]));

@@ -9,6 +9,12 @@ window.SITE_CONFIG = {
   // 自動追加しないリポジトリ名
   exclude: ["32miya.github.io", "GRQBGM", "game-portal", "prague-castle-sanpo"],
 
+  // シリーズ（トップページで1枚のカードにまとめる）。name は games.json のジャンルの先頭、hub は入口ページのID
+  series: [
+    { name: "お城さんぽ", hub: "oshiro", unit: "城" },
+    { name: "世界さんぽ", hub: "sekai", unit: "か所" }
+  ],
+
   // ゲームを新しいタブで開く（false にすると同じタブで開く）
   openInNewTab: true,
 
