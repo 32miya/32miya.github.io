@@ -2,6 +2,20 @@
   "_help": "ゲーム一覧の初期値。管理画面で変更した内容（公開/準備中/非表示・開発状況・説明など）はサーバー側が優先されます。vis は public=公開 / soon=準備中 / hidden=非表示。status は done=開発完了 / dev=開発中。",
   "games": [
     {
+      "id": "kendo",
+      "title": "剣道 一足一刀",
+      "genres": [
+        "対戦・格闘",
+        "アクション"
+      ],
+      "status": "dev",
+      "vis": "public",
+      "desc": "間合い（歩数）で技が変わる3Dポリゴンの剣道対戦。地区大会から全国優勝を目指す個人戦、5人の団体戦、最大8人のオンライン大会と観戦も。",
+      "thumb": "thumbs/kendo.webp",
+      "emoji": "🥋",
+      "updated": "2027-01-01"
+    },
+    {
       "id": "derby-stadium",
       "title": "ダービースタジアム",
       "genres": [
